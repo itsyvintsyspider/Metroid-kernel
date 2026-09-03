@@ -5,6 +5,9 @@ load("//build/kernel/kleaf:kernel.bzl", "ddk_headers", "ddk_module")
 define_bam("shikra", "consolidate")
 define_bam("shikra", "perf")
 
+define_bam("shikra_tiny", "consolidate")
+define_bam("shikra_tiny", "perf")
+
 ddk_headers(
     name = "rmnet_msm_include_headers",
     hdrs = glob([
