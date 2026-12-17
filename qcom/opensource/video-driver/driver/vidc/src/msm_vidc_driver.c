@@ -4,6 +4,7 @@
  * Copyright (c) 2022-2025 Qualcomm Innovation Center, Inc. All rights reserved.
  */
 
+#include <linux/vmalloc.h>
 #include <linux/iommu.h>
 #include <linux/workqueue.h>
 #include "msm_media_info.h"
