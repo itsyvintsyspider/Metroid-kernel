@@ -31,6 +31,9 @@ struct dp_altmode_private {
 	struct altmode_client *amclient;
 	bool connected;
 	u32 lanes;
+	u8 pin;
+	bool hpd_state;
+	bool hpd_irq;
 };
 
 enum dp_altmode_pin_assignment {
@@ -72,7 +75,12 @@ static int dp_altmode_set_usb_dp_mode(struct dp_altmode_private *altmode)
 	}
 
 	while (timeout) {
-		rc = dwc3_msm_set_dp_mode(&usb_pdev->dev, altmode->connected, altmode->lanes);
+		/* 6.12 dwc3 also programs the Type-C retimer from the DP state */
+		rc = dwc3_msm_set_dp_mode(&usb_pdev->dev, altmode->connected,
+				altmode->lanes, altmode->dp_altmode.base.orientation,
+				USB_SID_DISPLAYPORT,
+				altmode->pin ? altmode->pin - DPAM_HPD_A : 0,
+				altmode->hpd_state, altmode->hpd_irq);
 		if (rc != -EBUSY && rc != -EAGAIN)
 			break;
 
@@ -129,6 +137,9 @@ static int dp_altmode_notify(void *priv, void *data, size_t len)
 
 	altmode->dp_altmode.base.hpd_high = !!hpd_state;
 	altmode->dp_altmode.base.hpd_irq = !!hpd_irq;
+	altmode->pin = pin;
+	altmode->hpd_state = !!hpd_state;
+	altmode->hpd_irq = !!hpd_irq;
 	altmode->dp_altmode.base.multi_func = force_multi_func ? true :
 		!(pin == DPAM_HPD_C || pin == DPAM_HPD_E || pin == DPAM_HPD_OUT);
 
