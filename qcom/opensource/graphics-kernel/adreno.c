@@ -944,7 +944,7 @@ static void adreno_read_soc_code(struct kgsl_device *device)
 	int feature_code, pcode;
 	bool internal_sku;
 
-	feature_code = max_t(int, socinfo_get_feature_code(), SOCINFO_FC_UNKNOWN);
+	feature_code = max_t(int, socinfo_get_feature_code(), 0); /* SOCINFO_FC_UNKNOWN */
 	internal_sku = (feature_code >= SOCINFO_FC_Y0) && (feature_code < SOCINFO_FC_INT_RESERVE);
 
 	/* Pcode is significant only for internal SKUs */
@@ -3774,11 +3774,9 @@ static int adreno_probe(struct platform_device *pdev)
 			&adreno_ops, match);
 }
 
-static int adreno_remove(struct platform_device *pdev)
+static void adreno_remove(struct platform_device *pdev)
 {
 	component_master_del(&pdev->dev, &adreno_ops);
-
-	return 0;
 }
 
 #if IS_ENABLED(CONFIG_QCOM_KGSL_HIBERNATION)

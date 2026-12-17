@@ -15,6 +15,7 @@
 #define TRACE_INCLUDE_FILE adreno_trace
 
 #include <linux/tracepoint.h>
+#include <linux/version.h>
 #include "adreno_a5xx.h"
 #include "adreno_gen7.h"
 #include "adreno_gen8.h"
@@ -70,8 +71,16 @@ TRACE_EVENT(adreno_hw_fence_query,
 		__entry->context = context;
 		__entry->seqno = seqno;
 		__entry->flags = flags;
+#if (KERNEL_VERSION(6, 10, 0) <= LINUX_VERSION_CODE)
+		__assign_str(fence_name);
+#else
 		__assign_str(fence_name, name);
+#endif
+#if (KERNEL_VERSION(6, 10, 0) <= LINUX_VERSION_CODE)
+		__assign_str(val);
+#else
 		__assign_str(val, val);
+#endif
 	),
 	TP_printk(
 		"id=%lld seqno=%lld sw_status=%s name=%s val=%s",
@@ -98,7 +107,11 @@ TRACE_EVENT(adreno_input_hw_fence,
 		__entry->context = context;
 		__entry->seqno = seqno;
 		__entry->flags = flags;
+#if (KERNEL_VERSION(6, 10, 0) <= LINUX_VERSION_CODE)
+		__assign_str(fence_name);
+#else
 		__assign_str(fence_name, name);
+#endif
 	),
 	TP_printk(
 		"ctx=%u id=%lld seqno=%lld flags=%s name=%s",
@@ -605,7 +618,11 @@ TRACE_EVENT(kgsl_a5xx_irq_status,
 	),
 
 	TP_fast_assign(
+#if (KERNEL_VERSION(6, 10, 0) <= LINUX_VERSION_CODE)
+		__assign_str(device_name);
+#else
 		__assign_str(device_name, adreno_dev->dev.name);
+#endif
 		__entry->status = status;
 	),
 
@@ -675,7 +692,11 @@ TRACE_EVENT(kgsl_gen7_irq_status,
 	),
 
 	TP_fast_assign(
+#if (KERNEL_VERSION(6, 10, 0) <= LINUX_VERSION_CODE)
+		__assign_str(device_name);
+#else
 		__assign_str(device_name, adreno_dev->dev.name);
+#endif
 		__entry->status = status;
 	),
 
@@ -740,7 +761,11 @@ TRACE_EVENT(kgsl_gen8_irq_status,
 	),
 
 	TP_fast_assign(
+#if (KERNEL_VERSION(6, 10, 0) <= LINUX_VERSION_CODE)
+		__assign_str(device_name);
+#else
 		__assign_str(device_name, adreno_dev->dev.name);
+#endif
 		__entry->status = status;
 	),
 

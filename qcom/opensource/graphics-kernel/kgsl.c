@@ -5,6 +5,7 @@
  */
 
 #include <uapi/linux/sched/types.h>
+#include <linux/version.h>
 #include <linux/bitfield.h>
 #include <linux/ctype.h>
 #include <linux/debugfs.h>
@@ -4764,8 +4765,13 @@ static unsigned long set_svm_area(struct file *file,
 	 * Do additoinal constraints checking on the address. Passing MAP_FIXED
 	 * ensures that the address we want gets checked
 	 */
+#if (KERNEL_VERSION(6, 10, 0) <= LINUX_VERSION_CODE)
+	ret = mm_get_unmapped_area(current->mm, file, addr, len, 0,
+		flags & MAP_FIXED);
+#else
 	ret = current->mm->get_unmapped_area(file, addr, len, 0,
 		flags & MAP_FIXED);
+#endif
 
 	/* If it passes, attempt to set the region in the SVM */
 	if (!IS_ERR_VALUE(ret))
@@ -4865,7 +4871,11 @@ kgsl_get_unmapped_area(struct file *file, unsigned long addr,
 	}
 
 	if (!kgsl_memdesc_use_cpu_map(&entry->memdesc)) {
+#if (KERNEL_VERSION(6, 10, 0) <= LINUX_VERSION_CODE)
+		val = mm_get_unmapped_area(current->mm, file, addr, len, 0, flags);
+#else
 		val = current->mm->get_unmapped_area(file, addr, len, 0, flags);
+#endif
 		if (IS_ERR_VALUE(val))
 			dev_err_ratelimited(device->dev,
 					       "get_unmapped_area: pid %d addr %lx pgoff %lx len %ld failed error %d\n",
