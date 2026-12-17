@@ -1224,6 +1224,7 @@ def register_modules(registry):
         ],
         deps = [
             # do not sort
+            "drivers/nothing_stability/nothing_restart_handler",
             "drivers/soc/qcom/minidump",
             "drivers/soc/qcom/smem",
             "drivers/soc/qcom/debug_symbol",

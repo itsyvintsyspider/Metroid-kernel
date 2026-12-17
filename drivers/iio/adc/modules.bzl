@@ -9,6 +9,7 @@ def register_modules(registry):
         ],
         deps = [
             # do not sort
+            "drivers/thermal/qcom/thermal_minidump",
             "drivers/iio/adc/qcom-vadc-common",
             "kernel/trace/qcom_ipc_logging",
             "drivers/soc/qcom/minidump",

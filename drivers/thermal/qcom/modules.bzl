@@ -1,5 +1,19 @@
 def register_modules(registry):
     registry.register(
+        name = "drivers/thermal/qcom/thermal_minidump",
+        out = "thermal_minidump.ko",
+        config = "CONFIG_QTI_THERMAL_MINIDUMP",
+        srcs = [
+            # do not sort
+            "drivers/thermal/qcom/thermal_minidump.c",
+        ],
+        deps = [
+            # do not sort
+            "drivers/soc/qcom/minidump",
+        ],
+    )
+
+    registry.register(
         name = "drivers/thermal/qcom/bcl_pmic5",
         out = "bcl_pmic5.ko",
         config = "CONFIG_QTI_BCL_PMIC5",
@@ -105,6 +119,7 @@ def register_modules(registry):
         ],
         deps = [
             # do not sort
+            "drivers/thermal/qcom/thermal_minidump",
             "kernel/trace/qcom_ipc_logging",
             "drivers/soc/qcom/minidump",
             "drivers/soc/qcom/smem",

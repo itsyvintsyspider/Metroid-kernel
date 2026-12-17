@@ -40,6 +40,7 @@ def register_modules(registry):
         ],
         deps = [
             # do not sort
+            "drivers/nothing_stability/nothing_error_report",
             "kernel/trace/qcom_ipc_logging",
             "drivers/soc/qcom/minidump",
             "drivers/soc/qcom/smem",

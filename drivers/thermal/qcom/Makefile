@@ -70,4 +70,4 @@ obj-$(CONFIG_GENERIC_ADC_THERMAL) += thermal-generic-adc.o
 thermal-generic-adc-objs += ../thermal-generic-adc.o
 
 obj-$(CONFIG_QTI_AOP_REG_COOLING_DEVICE) += regulator_aop_cdev.o
-
+obj-$(CONFIG_QTI_THERMAL_MINIDUMP) += thermal_minidump.o

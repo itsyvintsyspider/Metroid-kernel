@@ -20,6 +20,13 @@ def register_modules(registry):
             "drivers/dma-buf/heaps/deferred-free-helper.h",
         ],
         conditional_srcs = {
+            "CONFIG_QCOM_DMABUF_RESERVE_POOL": {
+                True: [
+                    # do not sort
+                    "drivers/dma-buf/heaps/qcom_dma_reserve_pool.c",
+                    "drivers/dma-buf/heaps/qcom_dma_reserve_pool.h",
+                ],
+            },
             "CONFIG_QCOM_DMABUF_HEAPS_SYSTEM": {
                 True: [
                     # do not sort

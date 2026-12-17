@@ -20,6 +20,7 @@
 #include <linux/slab.h>
 #include <linux/suspend.h>
 #include <linux/thermal.h>
+#include <linux/thermal_minidump.h>
 #include "drivers/thermal/thermal_hwmon.h"
 #include "tsens.h"
 #include "thermal_zone_internal.h"
@@ -858,6 +859,10 @@ int get_temp_tsens_valid(const struct tsens_sensor *s, int *temp)
 	u32 temp_idx = LAST_TEMP_0 + hw_id;
 
 	*temp = tsens_hw_to_mC(s, temp_idx);
+
+	if (s->priv->tsens_md && s->tzd)
+		thermal_minidump_update_data(s->priv->tsens_md,
+			thermal_zone_device_type(s->tzd), temp);
 
 	if (s->tzd)
 		TSENS_DBG(priv, "Sensor:%s temp: %d", s->tzd->type, *temp);
@@ -1719,7 +1724,7 @@ static int tsens_probe(struct platform_device *pdev)
 			return dev_err_probe(dev, ret, "%s: calibration failed\n",
 					     __func__);
 	}
-
+	priv->tsens_md = thermal_minidump_register(np->name);
 	ret = tsens_register(priv);
 	if (!ret)
 		tsens_debug_init(pdev);
@@ -1735,6 +1740,8 @@ static void tsens_remove(struct platform_device *pdev)
 	tsens_disable_irq(priv);
 	if (priv->ops->disable)
 		priv->ops->disable(priv);
+
+	thermal_minidump_unregister(priv->tsens_md);
 }
 
 static const struct dev_pm_ops tsens_pm_ops = {

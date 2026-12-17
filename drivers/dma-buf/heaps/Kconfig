@@ -31,6 +31,13 @@ config QCOM_DMABUF_HEAPS_SYSTEM
 	  along with other optimizatons. If in doubt, say Y
 	  here.
 
+config QCOM_DMABUF_RESERVE_POOL
+	bool "add a reserve pool for special pids"
+	depends on QCOM_DMABUF_HEAPS
+	depends on QCOM_DMABUF_HEAPS_SYSTEM
+	help
+	  Choose this option to enable a reserved pool for specific PIDs.
+
 config QCOM_DMABUF_HEAPS_PAGE_POOL_REFILL
 	bool "QCOM DMA-BUF Page Pool Refill"
 	depends on QCOM_DMABUF_HEAPS_SYSTEM

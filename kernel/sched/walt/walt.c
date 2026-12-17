@@ -157,6 +157,10 @@ int set_task_boost(int boost, u64 period)
 		wts->boost_expires = 0;
 		wts->boost_period = 0;
 	}
+#if IS_ENABLED(CONFIG_NOTHING_PERFORMANCE_FEATURE_WALT)
+	wts->ori_boost = boost;
+	wts->boost = wts->nt_boost ? wts->nt_boost : wts->boost;
+#endif
 	return 0;
 }
 EXPORT_SYMBOL_GPL(set_task_boost);
@@ -3014,6 +3018,12 @@ static inline void __sched_fork_init(struct task_struct *p)
 	wts->boost		= 0;
 	wts->boost_expires	= 0;
 	wts->boost_period	= false;
+#if IS_ENABLED(CONFIG_NOTHING_PERFORMANCE_FEATURE_WALT)
+	wts->ori_boost = 0;
+	wts->nt_boost = 0;
+	wts->nt_inherit_boost = 0;
+	wts->policy_backup	= -1;
+#endif
 	wts->low_latency	= false;
 	wts->iowaited		= false;
 	wts->load_boost		= 0;
@@ -3374,6 +3384,7 @@ static void init_cpu_array(void)
 		if (!cpu_array[i])
 			WALT_PANIC(1);
 	}
+	printk_deferred("Init cpu array finish!\n");
 }
 
 static void build_cpu_array(void)
