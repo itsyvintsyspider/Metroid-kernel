@@ -29,6 +29,7 @@ LINUXINCLUDE := \
 # -------------------------------------------------
 obj-y += $(STAGING_DIR)/arch/arm64/gunyah/
 obj-y += $(STAGING_DIR)/drivers/
+obj-y += $(STAGING_DIR)/fs/
 obj-y += $(STAGING_DIR)/kernel/
 obj-y += $(STAGING_DIR)/lib/
 obj-y += $(STAGING_DIR)/mm/

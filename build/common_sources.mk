@@ -68,6 +68,10 @@ define SYNC_COMMON_BASE
         --prune-empty-dirs \
         --include='/drivers/' \
         --include='/drivers/**/' \
+        --include='/fs/' \
+        --include='/fs/ntfs3/' \
+        --include='/fs/ntfs3/**/' \
+        --exclude='/fs/*' \
         --include='/net/' \
         --include='/net/**/' \
         --include='*.c' \
