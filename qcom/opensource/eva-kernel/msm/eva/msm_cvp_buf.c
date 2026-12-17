@@ -4,6 +4,8 @@
  * Copyright (c) 2023-2025 Qualcomm Innovation Center, Inc. All rights reserved.
  */
 
+#include <linux/file.h>
+#include <linux/nospec.h>
 #include <linux/pid.h>
 #include <linux/fdtable.h>
 #include <linux/rcupdate.h>
@@ -74,7 +76,7 @@ int print_smem(u32 tag, const char *str, struct msm_cvp_inst *inst,
 	if (smem->dma_buf) {
 		i = get_pkt_index_from_type(smem->pkt_type);
 		if (i > 0)
-			strlcpy(name, cvp_hfi_defs[i].name, PKT_NAME_LEN);
+			strscpy(name, cvp_hfi_defs[i].name, PKT_NAME_LEN);
 
 		if (!atomic_read(&smem->refcount))
 			dprintk(tag,
@@ -247,6 +249,39 @@ static struct file *msm_cvp_fget(unsigned int fd, struct task_struct *task,
 	if (!files)
 		return NULL;
 
+#if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 7, 0))
+	/*
+	 * get_file_rcu() now takes the fd table slot and retries by itself
+	 * while the slot changes under it; like __fget_files_rcu(), recheck
+	 * that the table was not replaced meanwhile.
+	 */
+	rcu_read_lock();
+	for (;;) {
+		struct fdtable *fdt = rcu_dereference_raw(files->fdt);
+		struct file __rcu **slot;
+
+		if (fd >= fdt->max_fds) {
+			file = NULL;
+			break;
+		}
+		slot = fdt->fd + array_index_nospec(fd, fdt->max_fds);
+		file = get_file_rcu(slot);
+		if (!file)
+			break;
+		if (unlikely(rcu_dereference_raw(files->fdt) != fdt ||
+			     rcu_access_pointer(*slot) != file)) {
+			fput(file);
+			continue;
+		}
+		break;
+	}
+	rcu_read_unlock();
+
+	if (file && (file->f_mode & mask)) {
+		fput(file);
+		file = NULL;
+	}
+#else
 	rcu_read_lock();
 loop:
 #if (LINUX_VERSION_CODE < KERNEL_VERSION(5, 13, 0))
@@ -265,6 +300,7 @@ loop:
 			goto loop;
 	}
 	rcu_read_unlock();
+#endif
 
 	return file;
 }
