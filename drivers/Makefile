@@ -31,6 +31,8 @@ obj-y += iio/adc/
 obj-y += iio/buffer/
 obj-y += iio/common/scmi_sensors/
 obj-y += iio/dac/
+obj-y += input/aw9380x/
+obj-y += input/fingerprint/
 obj-y += input/misc/
 obj-y += input/touchscreen/
 obj-y += interconnect/
@@ -70,4 +72,6 @@ obj-y += usb/
 obj-y += video/
 obj-y += virt/
 obj-y += virtio/
-
+obj-y += nothing_performance/
+obj-y += nothing_stability/
+obj-y += nothing_thermal/

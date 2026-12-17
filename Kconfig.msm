@@ -155,3 +155,12 @@ source "$(KCONFIG_EXT_PREFIX)Kconfig.qtvm"
 source "$(KCONFIG_EXT_PREFIX)drivers/block/zram/Kconfig"
 
 endmenu
+
+source "$(KCONFIG_EXT_PREFIX)drivers/input/aw9380x/Kconfig"
+source "$(KCONFIG_EXT_PREFIX)drivers/input/fingerprint/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/nothing_performance/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/nothing_stability/Kconfig"
+
+source "$(KCONFIG_EXT_PREFIX)drivers/nothing_thermal/Kconfig"

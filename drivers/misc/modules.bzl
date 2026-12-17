@@ -68,3 +68,82 @@ def register_modules(registry):
             "drivers/misc/slg4dc.c",
         ],
     )
+
+    registry.register(
+        name = "drivers/misc/cable_detect",
+        out = "cable_detect.ko",
+        config = "CONFIG_NOTH_CABLE_DETECT",
+        srcs = [
+            # do not sort
+            "drivers/misc/cable_detect.c",
+        ],
+    )
+
+    registry.register(
+        name = "drivers/misc/hardware_id",
+        out = "hardware_id.ko",
+        config = "CONFIG_NOTH_HARDWARE_ID",
+        srcs = [
+            # do not sort
+            "drivers/misc/hardware_id.c",
+        ],
+    )
+
+    registry.register(
+        name = "drivers/misc/slot_check",
+        out = "slot_check.ko",
+        config = "CONFIG_NOTH_SLOT_CHECK",
+        srcs = [
+            # do not sort
+            "drivers/misc/slot_check.c",
+        ],
+    )
+
+    registry.register(
+        name = "drivers/misc/secure_state",
+        out = "secure_state.ko",
+        config = "CONFIG_NOTH_SECURE_STATE",
+        srcs = [
+            # do not sort
+            "drivers/misc/secure_state.c",
+        ],
+    )
+
+    registry.register(
+        name = "drivers/misc/rpmb_state",
+        out = "rpmb_state.ko",
+        config = "CONFIG_NOTH_RPMB_STATE",
+        srcs = [
+            # do not sort
+            "drivers/misc/rpmb_state.c",
+        ],
+    )
+
+    registry.register(
+        name = "drivers/misc/haptic_hv/haptic",
+        out = "haptic.ko",
+        config = "CONFIG_AWINIC_HAPTIC_HV",
+        srcs = [
+            # do not sort
+            "drivers/misc/haptic_hv/aw869x.c",
+            "drivers/misc/haptic_hv/aw869xx.c",
+            "drivers/misc/haptic_hv/aw8671x.c",
+            "drivers/misc/haptic_hv/aw8672x.c",
+            "drivers/misc/haptic_hv/aw8692x.c",
+            "drivers/misc/haptic_hv/aw8693x.c",
+            "drivers/misc/haptic_hv/aw8693xs.c",
+            "drivers/misc/haptic_hv/haptic_hv.c",
+            "drivers/misc/haptic_hv/haptic_hv.h",
+            "drivers/misc/haptic_hv/haptic_hv_reg.h",
+        ],
+    )
+
+    registry.register(
+        name = "drivers/misc/ois_regulator",
+        out = "ois_regulator.ko",
+        config = "CONFIG_OIS_REGULATOR_DEBUG",
+        srcs = [
+            # do not sort
+            "drivers/misc/ois_regulator.c",
+        ],
+    )

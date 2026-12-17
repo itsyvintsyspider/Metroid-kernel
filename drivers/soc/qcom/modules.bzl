@@ -2050,3 +2050,23 @@ def register_modules(registry):
             "drivers/soc/qcom/wear_config.c",
         ],
     )
+
+    registry.register(
+        name = "drivers/soc/qcom/touchpanel_event_notify",
+        out = "touchpanel_event_notify.ko",
+        config = "CONFIG_NT_TOUCH_NOTIFIER",
+        srcs = [
+            # do not sort
+            "drivers/soc/qcom/touchpanel_event_notify.c",
+        ],
+    )
+
+    registry.register(
+        name = "drivers/soc/qcom/nt_display_notifier",
+        out = "nt_display_notifier.ko",
+        config = "CONFIG_NT_DISPLAY_NOTIFIER",
+        srcs = [
+            # do not sort
+            "drivers/soc/qcom/nt_display_notifier.c",
+        ],
+    )

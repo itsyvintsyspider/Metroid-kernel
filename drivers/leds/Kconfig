@@ -82,3 +82,5 @@ config LEDS_ETIRLED_LM3645
 	  will be called leds-etirled-lm3645.
 
 endif # NEW_LEDS
+
+source "$(KCONFIG_EXT_PREFIX)drivers/leds/matrix-leds/Kconfig"

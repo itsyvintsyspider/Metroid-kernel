@@ -1459,4 +1459,33 @@ config QCOM_WEAR_CONFIG
 	  Platform parameters are exposed as class attributes that
 	  can be queried and updated at runtime.
 
+config NOTHING_POWERINFO_RPMH
+    bool "RPMH move to sysfs"
+    default n
+    help
+        This option move d/qcom_sleep_stats to sys/module/qcom_stats
+
+config NOTHING_POWERINFO_STANDBY
+    bool "powerinfo standby debug"
+    default n
+    help
+        This option open powerinfo standby debug
+
+config NT_DISPLAY_NOTIFIER
+	tristate "hbm&ui event notifier"
+	help
+	  Enabling this option adds nt display hbm&ui event notifier driver.
+	  This driver is responsible for notifying clients, such as fingerprint,
+	  interested in display hbm&ui status to decide capture image or not.
+
+config NT_TOUCH_NOTIFIER
+	tristate "TP fod event notifier"
+	help
+	  Enabling this option adds nt TP fod event notifier driver.
+	  This driver is responsible for notifying clients, such as fingerprint.
+
+config NOTHING_IS_METROID
+	bool "Determine if Metroid project"
+	default n
+
 endmenu

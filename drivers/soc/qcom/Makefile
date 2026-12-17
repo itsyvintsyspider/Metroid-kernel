@@ -242,4 +242,5 @@ obj-$(CONFIG_MSM_BAM_DMUX) += bam_dmux.o
 obj-$(CONFIG_QCOM_POWER_MODE) += power_mode.o
 
 obj-$(CONFIG_QCOM_WEAR_CONFIG) += wear_config.o
-
+obj-$(CONFIG_NT_TOUCH_NOTIFIER) += touchpanel_event_notify.o
+obj-$(CONFIG_NT_DISPLAY_NOTIFIER) += nt_display_notifier.o

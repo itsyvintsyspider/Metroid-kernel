@@ -209,3 +209,13 @@ def register_modules(registry):
             "drivers/regulator/debug-regulator",
         ],
     )
+
+    registry.register(
+        name = "drivers/regulator/wl28681-regulator",
+        out = "wl28681-regulator.ko",
+        config = "CONFIG_REGULATOR_WL28681",
+        srcs = [
+            # do not sort
+            "drivers/regulator/wl28681-regulator.c",
+        ],
+    )
