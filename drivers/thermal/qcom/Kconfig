@@ -291,6 +291,15 @@ config GENERIC_ADC_THERMAL
 	   to this driver. This driver reports the temperature by reading ADC
 	   channel and converts it to temperature based on lookup table.
 
+config MAX31760_FAN_CONTROLLER
+	tristate "MAX31760 Fan Controller Driver"
+	depends on THERMAL && THERMAL_OF
+	help
+	   This enables the MAX31760 fan controller cooling device.
+	   This driver uses i2c bus to control registers for setting
+	   different fan speed. Also, this driver initializes the power for
+	   the fan controller.
+
 config QTI_AOP_REG_COOLING_DEVICE
 	tristate "QTI AOP Regulator cooling device"
 	depends on THERMAL_OF && MSM_QMP
