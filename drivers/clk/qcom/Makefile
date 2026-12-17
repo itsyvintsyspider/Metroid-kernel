@@ -82,6 +82,7 @@ obj-$(CONFIG_SDW_GPUCC_VIENNA) += gpucc-vienna.o
 obj-$(CONFIG_SM_CAMBISTMCLKCC_CANOE) += cambistmclkcc-canoe.o
 
 obj-$(CONFIG_SM_CAMBISTMCLKCC_SUN) += cambistmclkcc-sun.o
+obj-$(CONFIG_SM_CAMBISTMCLKCC_TUNA) += cambistmclkcc-tuna.o
 
 obj-$(CONFIG_SM_CAMCC_4450) += camcc-sm4450.o
 
@@ -94,6 +95,7 @@ obj-$(CONFIG_SM_CAMCC_CANOE) += camcc-canoe.o
 obj-$(CONFIG_SM_CAMCC_CHORA) += camcc-chora.o
 
 obj-$(CONFIG_SM_CAMCC_SUN) += camcc-sun.o
+obj-$(CONFIG_SM_CAMCC_TUNA) += camcc-tuna.o
 
 obj-$(CONFIG_SM_DEBUGCC_4450) += debugcc-sm4450.o
 
@@ -112,6 +114,7 @@ obj-$(CONFIG_SM_DEBUGCC_KHAJE) += debugcc-khaje.o
 obj-$(CONFIG_SM_DEBUGCC_MALABAR) += debugcc-malabar.o
 
 obj-$(CONFIG_SM_DEBUGCC_SUN) += debugcc-sun.o
+obj-$(CONFIG_SM_DEBUGCC_TUNA) += debugcc-tuna.o
 
 obj-$(CONFIG_SM_DISPCC_4450) += dispcc-sm4450.o
 
@@ -128,10 +131,12 @@ obj-$(CONFIG_SM_DISPCC_KHAJE) += dispcc-khaje.o
 obj-$(CONFIG_SM_DISPCC_MALABAR) += dispcc-malabar.o
 
 obj-$(CONFIG_SM_DISPCC_SUN) += dispcc-sun.o
+obj-$(CONFIG_SM_DISPCC_TUNA) += dispcc-tuna.o
 
 obj-$(CONFIG_SM_EVACC_CANOE) += evacc-canoe.o
 
 obj-$(CONFIG_SM_EVACC_SUN) += evacc-sun.o
+obj-$(CONFIG_SM_EVACC_TUNA) += evacc-tuna.o
 
 obj-$(CONFIG_SM_GCC_4450) += gcc-sm4450.o
 
@@ -150,6 +155,7 @@ obj-$(CONFIG_SM_GCC_KHAJE) += gcc-khaje.o
 obj-$(CONFIG_SM_GCC_MALABAR) += gcc-malabar.o
 
 obj-$(CONFIG_SM_GCC_SUN) += gcc-sun.o
+obj-$(CONFIG_SM_GCC_TUNA) += gcc-tuna.o
 
 obj-$(CONFIG_SM_GPUCC_4450) += gpucc-sm4450.o
 
@@ -166,6 +172,7 @@ obj-$(CONFIG_SM_GPUCC_KHAJE) += gpucc-khaje.o
 obj-$(CONFIG_SM_GPUCC_MALABAR) += gpucc-malabar.o
 
 obj-$(CONFIG_SM_GPUCC_SUN) += gpucc-sun.o
+obj-$(CONFIG_SM_GPUCC_TUNA) += gpucc-tuna.o
 
 obj-$(CONFIG_SM_LPASS_AUDIOCC_6115) += lpassaoncc-sm6115.o
 
@@ -180,6 +187,7 @@ obj-$(CONFIG_SM_TCSRCC_CANOE) += tcsrcc-canoe.o
 obj-$(CONFIG_SM_TCSRCC_CHORA) += tcsrcc-chora.o
 
 obj-$(CONFIG_SM_TCSRCC_SUN) += tcsrcc-sun.o
+obj-$(CONFIG_SM_TCSRCC_TUNA) += tcsrcc-tuna.o
 
 obj-$(CONFIG_SM_VIDEOCC_8350) += videocc-sm8350.o
 
@@ -190,6 +198,7 @@ obj-$(CONFIG_SM_VIDEOCC_CANOE) += videocc-canoe.o
 obj-$(CONFIG_SM_VIDEOCC_CHORA) += videocc-chora.o
 
 obj-$(CONFIG_SM_VIDEOCC_SUN) += videocc-sun.o
+obj-$(CONFIG_SM_VIDEOCC_TUNA) += videocc-tuna.o
 
 obj-$(CONFIG_SPMI_PMIC_CLKDIV) += clk-spmi-pmic-div.o
 

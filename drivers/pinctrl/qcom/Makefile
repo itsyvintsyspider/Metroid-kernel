@@ -17,6 +17,7 @@ obj-$(CONFIG_PINCTRL_RAVELIN) += pinctrl-ravelin.o
 obj-$(CONFIG_PINCTRL_BOURTZI) += pinctrl-bourtzi.o
 
 obj-$(CONFIG_PINCTRL_SUN) += pinctrl-sun.o
+obj-$(CONFIG_PINCTRL_TUNA) += pinctrl-tuna.o
 
 obj-$(CONFIG_PINCTRL_VIENNA) += pinctrl-vienna.o
 
