@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "shikra-cnss-iqs.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Shikra";
+	compatible = "qcom,shikra-iqs", "qcom,shikra";
+	qcom,msm-id = <759 0x10000>;
+	qcom,board-id = <0x40033 0x0>;
+};
