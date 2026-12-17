@@ -133,6 +133,28 @@
 	interrupt-names = "usb_wcd";
 	nvmem-cells = <&usb_mode>;
 	nvmem-cell-names = "usb_mode";
+
+	mode-switch;
+
+	port {
+		wcd_usbss_mux: endpoint {
+			remote-endpoint = <&ucsi_audio_mux>;
+		};
+	};
+};
+
+&ucsi {
+	connector {
+		ports {
+			port@1 {
+				reg = <1>;
+
+				ucsi_audio_mux: endpoint {
+					remote-endpoint = <&wcd_usbss_mux>;
+				};
+			};
+		};
+	};
 };
 
 &sdhc_2 {
