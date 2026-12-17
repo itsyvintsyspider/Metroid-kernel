@@ -494,6 +494,16 @@ sun-dtb-$(CONFIG_ARCH_SUN) += \
 sun-overlays-dtb-$(CONFIG_ARCH_SUN) += $(SUN_BOARDS) $(NOAPQ_SUN_BOARDS) $(SUN_BASE_DTB) $(SUN_APQ_BASE_DTB)
 dtb-y += $(sun-dtb-y) $(sun-overlays-dtb-y)
 
+TUNA_BASE_DTB += tuna.dtb
+
+TUNA_BOARDS += \
+		tuna-qrd-overlay.dtbo
+
+tuna-dtb-$(CONFIG_ARCH_TUNA) += \
+	$(call add-overlays, $(TUNA_BOARDS),$(TUNA_BASE_DTB))
+tuna-overlays-dtb-$(CONFIG_ARCH_TUNA) += $(TUNA_BOARDS) $(TUNA_BASE_DTB)
+dtb-y += $(tuna-dtb-y) $(tuna-overlays-dtb-y)
+
 PINEAPPLE_BASE_DTB += pineapple.dtb pineapple-v2.dtb
 PINEAPPLE_APQ_BASE_DTB += pineapplep.dtb pineapplep-v2.dtb
 
