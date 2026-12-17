@@ -322,6 +322,7 @@ sun_perf_config = {
     "CONFIG_QTI_DMOF_SCMI": "m",
     "CONFIG_QTI_DYNPF_SCMI": "m",
     "CONFIG_QTI_GLINK_ADC": "m",
+    "CONFIG_QTI_GPU_DUMP_SKIP_COOLING_DEVICE": "m",
     "CONFIG_QTI_IOMMU_SUPPORT": "m",
     "CONFIG_QTI_MPAM": "m",
     "CONFIG_QTI_MPAM_MSC": "m",
