@@ -159,8 +159,10 @@ static int get_devt_from_partlabel(const char *label, dev_t *devt)
 		*devt = dev->devt;
 		put_device(dev);
 		NT_rkl_err_print("%s: found %s partlabel\n", __func__, label);
-	} else
+	} else {
 		NT_rkl_err_print("%s: block_class_ptr is null, please check\n", __func__);
+		return -ENODEV;
+	}
 
 	NT_rkl_err_print("%s: end to find label: %s\n", __func__, label);
 	return 0;
@@ -170,12 +172,21 @@ struct block_device *get_target_partition_block_device(const char* partition_lab
 {
 	struct block_device *bdev = NULL;
 	int retry_wait_for_device = RETRY_COUNT_FOR_GET_DEV_T;
-	dev_t devt;
+	dev_t devt = 0;
 
 	NT_rkl_err_print("%s: start to find %s\n", __func__, partition_label);
 	while (retry_wait_for_device > 0){
 		if (strncmp(partition_label, "PARTLABEL=", 10) == 0) {
-			get_devt_from_partlabel(partition_label + 10, &devt);
+			/*
+			 * Never open a device we did not find by label: devt would
+			 * be stale or 0, and the log would be written over
+			 * whatever partition that is.
+			 */
+			if (get_devt_from_partlabel(partition_label + 10, &devt) || !devt) {
+				msleep_interruptible(PER_LOOP_MS);
+				--retry_wait_for_device;
+				continue;
+			}
 			/* Held for the whole boot, as blkdev_get_by_dev() was on 6.6. */
 			struct file *bdev_file = bdev_file_open_by_dev(devt,
 					BLK_OPEN_READ | BLK_OPEN_WRITE, NULL, NULL);
