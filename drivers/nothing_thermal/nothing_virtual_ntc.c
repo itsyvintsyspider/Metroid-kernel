@@ -152,7 +152,7 @@ static int virtual_temp_probe(struct platform_device *pdev)
 	struct thermal_zone_device *tz_dev;
 	struct virtual_temp *hst;
 	int ret = 0;
-	int result, i;
+	int result;
 
 	if (!of_device_is_available(dev_node)) {
 		pr_err("virtual-temp dev not found\n");
@@ -248,7 +248,7 @@ static ssize_t attr_store(struct device *dev,
         struct device_attribute *attr,
         const char *buf, size_t count)
 {
-    int ret, temp, len, i;
+    int ret, temp, len;
     int low = -INT_MAX;
     int high = INT_MAX;
     unsigned int index = 0;
