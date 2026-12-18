@@ -80,6 +80,8 @@ _platform_map = {
     },
     "tuna": {
         "dtbo_list": [
+            # keep sorted
+            {"name": "synx/tuna-synx.dtbo"},
         ],
     },
 }

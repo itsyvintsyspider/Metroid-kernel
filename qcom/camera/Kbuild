@@ -1,3 +1,9 @@
+# Metroid (Nothing Phone (3)): the arbok camera overlays, as NOS 5.0 builds them
+ifeq ($(CONFIG_ARCH_SUN),y)
+dtbo-y += arbok-camera.dtbo
+dtbo-y += arbok-camera-sensor-t0.dtbo
+endif
+
 ifeq ($(TARGET_BOARD_PLATFORM),shikra)
 dtbo-y += shikra-camera.dtbo \
           shikra-camera-iqs.dtbo

@@ -8,6 +8,11 @@ dtbo-y += sun-ipa.dtbo
 dtbo-y += smem-mailbox.dtbo
 endif
 
+ifeq ($(CONFIG_ARCH_TUNA),y)
+dtbo-y += tuna-ipa.dtbo
+dtbo-y += tuna-smem-mailbox.dtbo
+endif
+
 ifeq ($(CONFIG_ARCH_KALAMA),y)
 dtbo-y += kalama-ipa.dtbo
 endif
