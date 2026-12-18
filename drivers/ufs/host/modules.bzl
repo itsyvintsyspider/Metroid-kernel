@@ -43,6 +43,7 @@ def register_modules(registry):
             "drivers/soc/qcom/crm-v2",
             "kernel/trace/qcom_ipc_logging",
             "drivers/soc/qcom/minidump",
+            "drivers/nothing_stability/nothing_error_report",
             "drivers/soc/qcom/smem",
             "drivers/soc/qcom/debug_symbol",
             "drivers/dma-buf/heaps/qcom_dma_heaps",

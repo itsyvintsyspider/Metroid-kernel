@@ -136,6 +136,10 @@ def register_modules(registry):
             "drivers/misc/haptic_hv/haptic_hv.h",
             "drivers/misc/haptic_hv/haptic_hv_reg.h",
         ],
+        deps = [
+            # do not sort
+            "drivers/soc/qcom/smem",
+        ],
     )
 
     registry.register(
