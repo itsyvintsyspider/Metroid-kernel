@@ -237,6 +237,14 @@ COPY_FILES = [
     "net/mac80211/wpa.h",
     # mac80211.ko files end
     "drivers/soc/qcom/qcom-pbs.c",
+    # nothing_check_parts.ko / nothing_disk_usage.ko headers start
+    "drivers/md/dm-core.h",
+    "drivers/md/dm-ima.h",
+    "drivers/md/dm-stats.h",
+    "drivers/md/dm-verity.h",
+    "drivers/md/dm.h",
+    "fs/f2fs/f2fs.h",
+    # nothing_check_parts.ko / nothing_disk_usage.ko headers end
     # ntfs3.ko files start
     "fs/ntfs3/attrib.c",
     "fs/ntfs3/attrlist.c",

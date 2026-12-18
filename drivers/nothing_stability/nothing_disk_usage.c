@@ -25,7 +25,7 @@
 #include <linux/unistd.h>
 #include <linux/vmalloc.h>
 #include <linux/version.h>
-#include <../../fs/f2fs/f2fs.h>
+#include "../../fs/f2fs/f2fs.h"
 
 #define MAX_DIR_STACK_SIZE 524288
 

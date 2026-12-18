@@ -28,6 +28,11 @@ def register_modules(registry):
             # do not sort
             "drivers/nothing_stability/include/nothing_check_parts.h",
             "drivers/nothing_stability/nothing_check_parts.c",
+            "drivers/md/dm-core.h",
+            "drivers/md/dm-ima.h",
+            "drivers/md/dm-stats.h",
+            "drivers/md/dm-verity.h",
+            "drivers/md/dm.h",
         ],
     )
 
@@ -49,6 +54,7 @@ def register_modules(registry):
         srcs = [
             # do not sort
             "drivers/nothing_stability/nothing_disk_usage.c",
+            "fs/f2fs/f2fs.h",
         ],
     )
 
